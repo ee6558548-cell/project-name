@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каныкей апа — 38 жаш!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(#071329, #274a62, #97b5b2);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+.mountains {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 55vh;
+    z-index: -1;
+}
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+}
+h1 {
+    color: #ffe29a;
+    font-size: 35px;
+    text-shadow: 0 0 20px #ffc107;
+}
+.age {
+    font-size: 100px;
+    color: #ffda80;
+    text-shadow: 0 0 35px orange;
+    animation: glow 2s infinite alternate;
+}
+.flowers {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+.flower {
+    width: 85px;
+    animation: bloom 2s ease both;
+}
+button {
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #d4a348, #fff0ae);
+    padding: 17px 30px;
+    color: #392300;
+    font-size: 18px;
+    cursor: pointer;
+}
+#letter {
+    display: none;
+    background: #071329d9;
+    border: 1px solid #e8c67a;
+    border-radius: 25px;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 1.8;
+    font-size: 19px;
+}
+.heart {
+    font-size: 70px;
+    animation: glow 1s infinite alternate;
+}
+.particle {
+    position: fixed;
+    bottom: -30px;
+    color: #ffe4a0;
+    pointer-events: none;
+    animation: fly 6s linear forwards;
+}
+@keyframes fly {
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+@keyframes glow {
+    to { transform: scale(1.08); }
+}
+@keyframes bloom {
+    from { transform: scale(0) rotate(-90deg); }
+    to { transform: scale(1) rotate(0); }
+}
+</style>
+</head>
+
+<body>
+
+<svg class="mountains" viewBox="0 0 800 400"
+preserveAspectRatio="none">
+    <polygon points="0,400 180,40 400,400"
+    fill="#486778"/>
+    <polygon points="180,40 125,150 180,125 235,150"
+    fill="#ffffff"/>
+    <polygon points="200,400 470,0 750,400"
+    fill="#365568"/>
+    <polygon points="470,0 380,135 470,100 560,135"
+    fill="#ffffff"/>
+    <polygon points="500,400 700,90 900,400"
+    fill="#577887"/>
+    <polygon points="700,90 650,170 700,145 750,170"
+    fill="#ffffff"/>
+</svg>
+
+<div class="container">
+
+    <p>✨ Сиз үчүн өзгөчө белек ✨</p>
+
+    <h1>Каныкей апа!</h1>
+
+    <div class="age">38</div>
+
+    <h2>Туулган күнүңүз менен!</h2>
+
+    <div class="flowers" id="flowers"></div>
+
+    <br>
+
+    <button id="gift" onclick="openGift()">
+        🎁 Белекти ачуу
+    </button>
+
+    <div id="letter">
+
+        <div class="heart">❤️</div>
+
+        <h2>Кымбаттуу апам!</h2>
+
+        <p>
+        Сиз менин жашоомдогу эң кымбат адамсыз.
+        Мага берген тарбияңыз, мээримиңиз жана
+        чексиз сүйүүңүз үчүн чоң рахмат!
+        </p>
+
+        <p>
+        Өмүрүңүз эдельвейс гүлүндөй кооз,
+        тоолордой бекем болсун.
+        Ар дайым ден соолукта, бактылуу болуп,
+       s жүзүңүздөн жылмаюу кетпесин!
+        </p>
+
+        <p>
+        Сиздин ар бир күнүңүз кубанычка,
+        бакытка жана жакшылыктарга толсун.
+        Бардык тилектериңиз орундалсын!
+        </p>
+
+        <h2>Сизди абдан жакшы көрөм, апа! ❤️</h2>
+
+        <p>
+        Бул өзгөчө белекти сиз үчүн
+        өз колум менен программалап жасадым.
+        </p>
+
+        <h3>Сүйүү менен, уулуңуз.</h3>
+
+    </div>
+
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+
+const flowers = document.getElementById("flowers");
+
+for (let i = 0; i < 5; i++) {
+
+    let petals = "";
+
+    for (let j = 0; j < 8; j++) {
+        petals += `
+        <ellipse cx="50" cy="27"
+        rx="9" ry="25"
+        fill="#fffdf0"
+        stroke="#d4d8c8"
+        transform="rotate(${j * 45} 50 50)"/>
+        `;
+    }
+
+    flowers.innerHTML += `
+    <svg class="flower" viewBox="0 0 100 130"
+    style="animation-delay:${i * 0.3}s">
+        <path d="M50 50 L50 125"
+        stroke="#8eb68a" stroke-width="5"/>
+        <ellipse cx="35" cy="100"
+        rx="8" ry="20" fill="#8eb68a"
+        transform="rotate(-45 35 100)"/>
+        ${petals}
+        <circle cx="50" cy="50" r="13"
+        fill="#d9c46b"/>
+        <circle cx="45" cy="47" r="4"
+        fill="#fff0a0"/>
+        <circle cx="55" cy="47" r="4"
+        fill="#fff0a0"/>
+        <circle cx="50" cy="55" r="4"
+        fill="#fff0a0"/>
+    </svg>`;
+}
+
+function openGift() {
+
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("gift").style.display = "none";
+
+    document.getElementById("music").play().catch(() => {});
+
+    document.getElementById("letter").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+setInterval(() => {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    const symbols = ["✨", "✦", "♡", "🤍", "✧"];
+
+    particle.innerText =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 6000);
+
+}, 200);
+
+</script>
+
+</body>
+</html>
